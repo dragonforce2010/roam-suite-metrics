@@ -203,3 +203,11 @@ export function activityDays(blocks: readonly GraphBlock[], mode: ActivityMode, 
   }
   return { days, missingTimestamps };
 }
+
+/** First line of a block for lists: a leading task marker becomes ☐ / ☑. */
+export function blockLabel(text: string): string {
+  const line = text.split('\n')[0];
+  const match = marker.exec(line);
+  if (!match || !(match[2] ?? match[3] ?? match[4])) return line;
+  return `${(match[2] ?? match[3] ?? match[4]) === 'DONE' ? '☑' : '☐'} ${line.slice(match[0].length).trim()}`;
+}

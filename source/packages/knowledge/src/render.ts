@@ -1,5 +1,5 @@
 import katex from 'katex';
-import { extractReferences } from './references.ts';
+import { extractReferences, taskMarker } from './references.ts';
 import { parseMarkdownTable } from './table.ts';
 import type { Outline, OutlineNode } from './tree.ts';
 
@@ -18,6 +18,8 @@ export function renderInline(parent: HTMLElement, text: string, outline: Outline
   let plain = '';
   const flush = () => { if (plain) { add(parent, plain); plain = ''; } };
   for (let i = 0; i < text.length;) {
+    const task = taskMarker(text.slice(i));
+    if (task) { flush(); const box = document.createElement('span'); box.className = 'rps-task'; box.textContent = task.done ? '☑ ' : '☐ '; parent.append(box); i += task.length; continue; }
     const ref = refs.get(i);
     if (ref) {
       flush(); const link = document.createElement('a');

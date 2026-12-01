@@ -3,7 +3,7 @@ import { Markmap } from 'markmap-view';
 import katex from 'katex';
 import katexCSS from 'katex/dist/katex.min.css';
 import type { PluginContext } from '../../core/src/types.ts';
-import { extractReferences, plainReferenceText } from './references.ts';
+import { extractReferences, plainReferenceText, taskMarker } from './references.ts';
 import type { Outline, OutlineNode } from './tree.ts';
 import { flattenOutline } from './tree.ts';
 import { sourceURL } from './render.ts';
@@ -22,8 +22,10 @@ export function renderMarkmap(ctx: PluginContext, host: HTMLElement, outline: Ou
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.classList.add('rps-map'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', ctx.t('大纲脑图，可使用滚轮缩放与拖动平移', 'Outline mindmap; scroll to zoom and drag to pan')); host.append(svg);
   const status = node('p'); status.setAttribute('role', 'status'); host.append(status);
   let disposed = false;
-  const html = (text: string): string => {
-    let replaced = '', cursor = 0;
+  const html = (source: string): string => {
+    const task = taskMarker(source);
+    const text = task ? source.slice(task.length) : source;
+    let replaced = task ? (task.done ? '☑ ' : '☐ ') : '', cursor = 0;
     for (const ref of extractReferences(text)) {
       replaced += text.slice(cursor, ref.start);
       const uid = ref.kind === 'block' ? ref.value : outline.pageUids.get(ref.value);

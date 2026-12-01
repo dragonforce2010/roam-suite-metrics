@@ -111,3 +111,9 @@ export function plainReferenceText(text: string, blocks: ReadonlyMap<string, Gra
   }
   return result + text.slice(cursor);
 }
+
+/** A Roam task macro (`{{[[TODO]]}}`, `{{[[DONE]]}}`, `{{TODO}}`, `{{DONE}}`) at the start of `text`. */
+export function taskMarker(text: string): { done: boolean; length: number } | null {
+  const match = /^\{\{(?:\[\[(TODO|DONE)\]\]|(TODO|DONE))\}\}/.exec(text);
+  return match ? { done: (match[1] ?? match[2]) === 'DONE', length: match[0].length } : null;
+}

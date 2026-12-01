@@ -2,9 +2,9 @@
   "name": "Roam Suite: metrics",
   "version": "0.1.0",
   "main": "extension.js",
-  "sourceCommit": "ca4cf7d8870a91d786026c009efaa778cc8586d3",
+  "sourceCommit": "85854a62e4095ef5880da8ac2e1f2e82b1b2c5fa",
   "dirty": false,
-  "sha256": "5d8d742063b56f5416450ca713b8a9a9f32be9c5f5c5c9953e9e178c132e573d",
+  "sha256": "1f8ad1435df014c8f0089fdef167662db04eb312a109b6d82438640287ca02d0",
   "bytes": 56551,
   "inputs": [
     "packages/core/src/index.ts",

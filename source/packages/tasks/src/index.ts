@@ -1,6 +1,6 @@
 import { definePlugin } from '../../core/src/index.ts';
 import type { GraphBlock, PluginContext } from '../../core/src/types.ts';
-import { activityDays, addDays, completeTask, dateKey, filterTasks, localDate, parseDate, readTasks, scheduleTask, weekStart } from './model.ts';
+import { activityDays, addDays, blockLabel, completeTask, dateKey, filterTasks, localDate, parseDate, readTasks, scheduleTask, weekStart } from './model.ts';
 import type { ActivityMode, Task, TaskFilter } from './model.ts';
 
 type View = 'tasks' | 'agenda' | 'heatmap';
@@ -204,7 +204,7 @@ export function openTaskPanel(ctx: PluginContext, initial: View = 'tasks'): void
         detail.append(toPage);
         if (!day?.sources.length) detail.append(el('p', t('这一天没有可统计的活动。', 'No counted activity on this date.')));
         for (const block of day?.sources ?? []) {
-          const link = button(`${block.pageTitle ?? ''} · ${block.text.split('\n')[0]}`, () => source(block.uid));
+          const link = button(`${block.pageTitle ?? ''} · ${blockLabel(block.text)}`, () => source(block.uid));
           link.style.cssText = 'display:block;text-align:left;max-width:100%;overflow-wrap:anywhere'; detail.append(link);
         }
       }
